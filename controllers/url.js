@@ -9,8 +9,10 @@ async function handleGenerateShortUrl(req,res){
             shortId:shortID,
             redirectUrl:body.url,
             visitHistory:[],
+            createdBy:req.user._id,  
         });
-        return res.json({id:shortID});
+       // return res.json({id:shortID});
+       return res.render('home',{id:shortID});
 };
 async function handleGetShortUrl(req,res){
     const shortId=req.params.shortID;
@@ -25,6 +27,7 @@ async function handleGetShortUrl(req,res){
         }
     }
 );
+if (!entry) return res.status(404).json({ error: "URL not found" })
   res.redirect(entry.redirectUrl);
 };
 

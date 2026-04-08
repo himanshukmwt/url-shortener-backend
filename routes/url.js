@@ -4,7 +4,8 @@ const { handleGenerateShortUrl, handleGetShortUrl,handleGetAnalytics} = require(
 const router=express.Router();
 
 router.post("/",handleGenerateShortUrl);
-router.get("/:shortID",handleGetShortUrl);
 router.get("/analytics/:shortId",handleGetAnalytics);
+router.get("/:shortID",handleGetShortUrl);
+
 
 module.exports=router;
